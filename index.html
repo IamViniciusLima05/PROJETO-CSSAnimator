@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSSAnimator | Crie animações CSS</title>
+  <meta name="description" content="Crie animações CSS visualmente: escolha um modelo, edite os keyframes e o tempo, veja ao vivo e copie o código.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style id="anim-css"></style>
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca"><span aria-hidden="true">✦</span>CSS<b>Animator</b></h1>
+    <div class="presets" id="presets" aria-label="Animações prontas"></div>
+  </header>
+
+  <main class="layout">
+    <section class="palco-wrap">
+      <div class="palco" id="palco">
+        <div class="alvo" id="alvo"><span id="alvo-txt">Olá!</span></div>
+        <div class="grade-palco" aria-hidden="true"></div>
+      </div>
+      <div class="controles">
+        <button class="icone" id="play" aria-label="Pausar">⏸</button>
+        <button class="icone" id="reiniciar" aria-label="Reiniciar">↻</button>
+        <input type="range" id="scrub" min="0" max="100" value="0" aria-label="Posição na animação">
+        <output id="scrub-val">0%</output>
+        <div class="formas" role="radiogroup" aria-label="Elemento de prévia">
+          <button data-forma="caixa" aria-checked="true" role="radio" title="Caixa">■</button>
+          <button data-forma="circulo" aria-checked="false" role="radio" title="Círculo">●</button>
+          <button data-forma="botao" aria-checked="false" role="radio" title="Botão">Btn</button>
+          <button data-forma="texto" aria-checked="false" role="radio" title="Texto">Aa</button>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__topo"><h2>Keyframes</h2><span class="dica">Clique na linha para criar um keyframe · arraste para mover</span></div>
+        <div class="trilho" id="trilho"><div class="marcas-trilho" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+      </div>
+
+      <div class="codigo">
+        <div class="codigo__topo"><h2>Código CSS</h2><label class="nome-anim">nome <input id="nome" value="minha-animacao" maxlength="30" spellcheck="false"></label><button class="btn" id="copiar">Copiar código</button></div>
+        <pre id="codigo" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <aside class="painel">
+      <section class="bloco">
+        <h2>Tempo</h2>
+        <label>Duração <output id="dur-val"></output><input type="range" id="dur" min="0.1" max="5" step="0.1"></label>
+        <label>Atraso <output id="delay-val"></output><input type="range" id="delay" min="0" max="3" step="0.1"></label>
+        <label>Curva de velocidade
+          <select id="timing">
+            <option value="ease">ease (suave)</option><option value="linear">linear</option><option value="ease-in">ease-in (acelera)</option><option value="ease-out">ease-out (desacelera)</option><option value="ease-in-out">ease-in-out</option>
+            <option value="cubic-bezier(0.68, -0.55, 0.27, 1.55)">elástica (passa e volta)</option><option value="cubic-bezier(0.34, 1.56, 0.64, 1)">com impulso no fim</option><option value="steps(6)">em passos (steps)</option>
+          </select>
+        </label>
+        <div class="g2">
+          <label>Repetições<select id="iter"><option value="infinite">infinita</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+          <label>Direção<select id="dir"><option value="normal">normal</option><option value="alternate">vai e volta</option><option value="reverse">ao contrário</option><option value="alternate-reverse">volta e vai</option></select></label>
+        </div>
+        <label>Ao terminar (fill-mode)<select id="fill"><option value="none">volta ao normal</option><option value="forwards">fica no último quadro</option><option value="backwards">começa no primeiro quadro</option><option value="both">os dois</option></select></label>
+      </section>
+
+      <section class="bloco" id="editor-kf">
+        <div class="bloco__topo"><h2 id="kf-titulo">Keyframe 0%</h2><button class="link perigo" id="kf-remover">Remover</button></div>
+        <label>Posição <output id="kf-pos-val"></output><input type="range" id="kf-pos" min="0" max="100" step="1"></label>
+        <div id="props"></div>
+        <button class="link" id="kf-zerar">Voltar este keyframe ao normal</button>
+      </section>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
